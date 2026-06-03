@@ -1,0 +1,17 @@
+### Phần 1 - Phân tích logic (ngắn gọn)
+
+JWT không hợp lệ vì token được **ký bằng `key`** nhưng lại được **xác thực bằng `differentKey`**.
+
+
+Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256); // ký JWT
+
+
+
+Key differentKey = Keys.secretKeyFor(SignatureAlgorithm.HS256); // xác thực JWT
+
+
+Mỗi lần gọi `Keys.secretKeyFor(...)` sẽ tạo ra một Secret Key mới. Do đó `key` và `differentKey` khác nhau.
+
+Trong JWT, Secret Key dùng để xác thực phải giống hệt Secret Key dùng để ký. Khi dùng key khác để kiểm tra chữ ký, chữ ký không khớp nên JJWT báo lỗi **"Invalid JWT"**.
+
+**Kết luận:** Lỗi xảy ra vì sử dụng hai Secret Key khác nhau cho quá trình tạo và xác thực JWT.
